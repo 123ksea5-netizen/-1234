@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>정윤경 | 군포의 현장에서 답을 찾습니다</title>
+<style>
+:root{
+  --navy:#0D214F;
+  --navy-2:#142C63;
+  --navy-deep:#081633;
+  --blue:#155EEF;
+  --gold:#F59E0B;
+  --gold-2:#B45309;
+  --paper:#F8FAFC;
+  --card:#FFFFFF;
+  --ink:#101A2E;
+  --ink-2:#3C4A63;
+  --muted:#64748B;
+  --line:#E3E9F2;
+  --line-2:#D3DCEA;
+  --shadow:0 1px 2px rgba(13,33,79,.04), 0 12px 28px -18px rgba(13,33,79,.28);
+  --serif:Hahmlet, "Nanum Myeongjo", serif;
+  --sans:Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --navy:#0B1A3A;
+    --navy-2:#132A5B;
+    --navy-deep:#060E22;
+    --blue:#5B8CFF;
+    --gold:#F6B33C;
+    --gold-2:#F6B33C;
+    --paper:#080F20;
+    --card:#0F1B33;
+    --ink:#EAF0FA;
+    --ink-2:#C2CDE0;
+    --muted:#8FA0BD;
+    --line:#1C2A47;
+    --line-2:#243455;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 30px -20px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+.wrap-narrow{max-width:800px}
+
+/* ---------- header ---------- */
+.top{
+  position:sticky;top:0;z-index:40;
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+@media (prefers-color-scheme: dark){
+  .top{background:rgba(8,15,32,.86)}
+}
+.toprow{display:flex;align-items:center;gap:14px;height:58px}
+.brand{
+  display:flex;align-items:baseline;gap:8px;
+  text-decoration:none;white-space:nowrap;
+}
+.brand b{
+  font-family:var(--serif);font-weight:600;font-size:1.18rem;
+  letter-spacing:.02em;color:var(--navy);
+}
+@media (prefers-color-scheme: dark){ .brand b{color:#DCE6FA} }
+.brand i{
+  font-style:normal;font-size:.66rem;letter-spacing:.22em;
+  color:var(--gold-2);text-transform:uppercase;
+}
+.tabs{
+  margin-left:auto;min-width:0;
+  display:flex;gap:2px;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+  -webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  flex:0 0 auto;
+  padding:9px 13px;border-radius:999px;
+  font-size:.9rem;font-weight:600;letter-spacing:-.01em;
+  color:var(--muted);text-decoration:none;white-space:nowrap;
+  transition:background .18s ease,color .18s ease;
+}
+.tabs a:hover{color:var(--ink);background:var(--line)}
+.tabs a[aria-current="true"]{
+  color:#fff;background:var(--navy);
+}
+@media (prefers-color-scheme: dark){
+  .tabs a[aria-current="true"]{background:var(--blue);color:#06122C}
+}
+@media (max-width:430px){
+  .brand i{display:none}
+  .tabs a{padding:8px 10px;font-size:.84rem}
+  .toprow{gap:8px}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 88% 8%, rgba(21,94,239,.42) 0%, rgba(21,94,239,0) 58%),
+    radial-gradient(80% 70% at 6% 96%, rgba(245,158,11,.20) 0%, rgba(245,158,11,0) 62%),
+    linear-gradient(158deg, var(--navy) 0%, var(--navy-2) 52%, var(--navy-deep) 100%);
+  color:#F4F7FE;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:.75;
+}
+.hero-grid{
+  display:grid;gap:28px;
+  padding:44px 0 46px;
+  align-items:center;
+}
+@media (min-width:820px){
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:52px;padding:74px 0 78px}
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.72rem;letter-spacing:.24em;font-weight:600;
+  color:var(--gold);text-transform:uppercase;
+  margin:0 0 18px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.9}
+.hero h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2.7rem,9vw,4.4rem);
+  line-height:1.06;
+  letter-spacing:.01em;
+}
+.hero h1 small{
+  display:block;margin-top:10px;
+  font-family:var(--sans);font-size:clamp(.9rem,2.6vw,1.02rem);
+  font-weight:500;letter-spacing:.3em;color:#9DB2DC;
+}
+.tagline{
+  margin:20px 0 0;
+  font-family:var(--serif);
+  font-size:clamp(1.16rem,3.6vw,1.5rem);
+  line-height:1.5;
+  color:#FFFFFF;
+}
+.tagline em{
+  font-style:normal;
+  box-shadow:inset 0 -.42em 0 rgba(245,158,11,.32);
+}
+.hero p.lead{
+  margin:16px 0 0;color:#B9C8E4;font-size:.95rem;max-width:44ch;
+}
+.roles{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:8px}
+.roles li{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:.92rem;color:#DCE5F6;line-height:1.55;
+}
+.roles li::before{
+  content:"";flex:0 0 auto;width:6px;height:6px;margin-top:.62em;
+  border-radius:1px;background:var(--gold);transform:rotate(45deg);
+}
+.roles strong{font-weight:600;color:#fff}
+.hero-meta{
+  margin:26px 0 0;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.14);
+  font-size:.8rem;letter-spacing:.02em;color:#93A6CA;
+}
+
+.frame{position:relative;justify-self:center;width:min(100%,400px)}
+.frame .photo{
+  position:relative;z-index:2;
+  border-radius:6px;overflow:hidden;
+  box-shadow:0 34px 70px -34px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.16);
+}
+.frame .photo img{width:100%;height:auto}
+.frame::before{
+  content:"";position:absolute;z-index:1;
+  inset:14px -14px -14px 14px;
+  border:1px solid rgba(245,158,11,.55);
+  border-radius:6px;
+}
+.seal{
+  position:absolute;z-index:3;right:-10px;bottom:22px;
+  width:60px;height:60px;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.35));
+}
+.caption-strip{
+  margin:14px 0 0;font-size:.74rem;letter-spacing:.02em;color:#8FA3C9;text-align:right;
+}
+
+/* ---------- sections ---------- */
+.sec{padding:56px 0 8px;scroll-margin-top:70px}
+@media (min-width:820px){ .sec{padding:76px 0 12px} }
+.sec-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head .num{
+  font-family:var(--serif);font-size:.82rem;letter-spacing:.18em;
+  color:var(--gold-2);font-weight:600;
+  padding-bottom:6px;
+}
+.sec-head h2{
+  margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.5rem,4.4vw,2rem);line-height:1.3;color:var(--navy);
+  letter-spacing:-.01em;
+}
+@media (prefers-color-scheme: dark){ .sec-head h2{color:#E5ECFA} }
+.sec-head p{
+  margin:0 0 6px;font-size:.86rem;color:var(--muted);
+  flex:1 1 260px;min-width:0;
+}
+.rule{height:1px;background:linear-gradient(90deg,var(--line-2),transparent);margin:0 0 30px}
+
+/* ---------- 현장 기록 ---------- */
+.entries{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:780px){
+  .entries{grid-template-columns:1fr 1fr;gap:22px}
+  .entry.lead{grid-column:1/-1}
+}
+.entry{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+}
+@media (min-width:780px){
+  .entry.lead{display:grid;grid-template-columns:1.04fr .96fr;align-items:stretch}
+}
+.entry figure{margin:0;position:relative;background:#0B1A34}
+.entry figure img{cursor:zoom-in}
+.entry img{width:100%;height:250px;object-fit:cover;object-position:center 32%}
+.entry.lead img{height:290px}
+@media (min-width:780px){
+  .entry img{height:232px}
+  .entry.lead figure{min-height:340px}
+  .entry.lead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+}
+.entry .stamp{
+  position:absolute;left:12px;top:12px;z-index:2;
+  display:inline-flex;align-items:baseline;gap:6px;
+  padding:6px 11px;border-radius:999px;
+  background:rgba(8,22,51,.72);
+  color:#fff;font-size:.74rem;font-weight:600;letter-spacing:.04em;
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.18);
+}
+.entry .stamp b{color:var(--gold);font-weight:700}
+.entry .txt{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.entry.lead .txt{padding:22px 24px 24px;justify-content:center}
+.entry h3{
+  margin:0;font-size:1.02rem;line-height:1.5;font-weight:700;
+  letter-spacing:-.01em;color:var(--ink);
+}
+.entry.lead h3{font-size:clamp(1.14rem,3.4vw,1.34rem);font-family:var(--serif);font-weight:600;line-height:1.44}
+.entry p{margin:0;font-size:.9rem;line-height:1.72;color:var(--ink-2)}
+.entry .where{
+  margin-top:auto;font-size:.76rem;color:var(--muted);
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding-top:6px;
+}
+.entry .where span::before{content:"·";margin-right:8px;color:var(--line-2)}
+.entry .where span:first-child::before{display:none}
+.entry .quote{
+  font-family:var(--serif);font-size:1.02rem;line-height:1.62;color:var(--navy);
+  padding-left:14px;border-left:2px solid var(--gold);
+}
+@media (prefers-color-scheme: dark){ .entry .quote{color:#DCE7FB} }
+
+/* ---------- 걸어온 길 ---------- */
+.path-grid{display:grid;gap:26px}
+@media (min-width:820px){ .path-grid{grid-template-columns:1.02fr .98fr;gap:34px} }
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 22px 24px;box-shadow:var(--shadow);
+}
+.panel h3{
+  margin:0 0 14px;font-family:var(--serif);font-weight:600;
+  font-size:1.06rem;color:var(--navy);letter-spacing:.01em;
+  display:flex;align-items:center;gap:10px;
+}
+@media (prefers-color-scheme: dark){ .panel h3{color:#E5ECFA} }
+.panel h3 span{
+  font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;
+  color:var(--gold-2);font-weight:700;
+}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plist li{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:.9rem;line-height:1.62;color:var(--ink-2);
+}
+.plist li::before{
+  content:"";flex:0 0 auto;width:5px;height:5px;margin-top:.66em;
+  background:var(--gold);transform:rotate(45deg);
+}
+.plist li b{font-weight:600;color:var(--ink)}
+.plist.now li::before{background:var(--blue)}
+
+.terms{list-style:none;margin:0;padding:0}
+.terms li{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;
+  padding:12px 0;border-bottom:1px dashed var(--line-2);
+}
+.terms li:last-child{border-bottom:0}
+.terms .yr{
+  font-family:var(--serif);font-size:.82rem;font-weight:600;
+  color:var(--gold-2);white-space:nowrap;padding-top:2px;letter-spacing:.02em;
+}
+.terms .what{font-size:.9rem;line-height:1.6;color:var(--ink-2)}
+.terms .what b{display:block;color:var(--ink);font-weight:600;font-size:.95rem}
+.badge{
+  display:inline-block;margin-left:8px;padding:1px 8px;
+  font-size:.66rem;font-weight:700;letter-spacing:.08em;
+  color:#fff;background:var(--blue);border-radius:999px;vertical-align:2px;
+}
+.school{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.school li{font-size:.9rem;color:var(--ink-2);display:flex;gap:10px}
+.school li b{font-weight:600;color:var(--ink);min-width:0}
+.school .k{
+  flex:0 0 62px;font-size:.74rem;letter-spacing:.1em;color:var(--muted);
+  padding-top:.22em;
+}
+
+/* ---------- 성과 ---------- */
+.works{display:grid;gap:16px}
+@media (min-width:780px){ .works{grid-template-columns:1fr 1fr} }
+.work{
+  position:relative;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 22px 20px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px;
+}
+.work.wide{grid-column:1/-1}
+.work .no{
+  font-family:var(--serif);font-size:.86rem;font-weight:600;
+  letter-spacing:.16em;color:var(--gold-2);
+}
+.work h3{
+  margin:0;font-size:1rem;line-height:1.52;font-weight:700;color:var(--ink);
+  letter-spacing:-.01em;
+}
+.work p{margin:0;font-size:.88rem;line-height:1.74;color:var(--ink-2)}
+.work .links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.src{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.76rem;font-weight:600;text-decoration:none;
+  color:var(--blue);
+  border:1px solid var(--line-2);
+  border:1px solid color-mix(in srgb, var(--blue) 32%, transparent);
+  border-radius:999px;padding:5px 11px;
+  transition:background .16s ease;
+}
+.src:hover{background:var(--paper);background:color-mix(in srgb, var(--blue) 10%, transparent)}
+.src::after{content:"↗";font-size:.8em;opacity:.85}
+
+/* ---------- 소통 ---------- */
+.contact{display:grid;gap:18px}
+@media (min-width:780px){ .contact{grid-template-columns:1fr 1fr} }
+.cbox{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:14px;
+}
+.cbox h3{margin:0;font-family:var(--serif);font-weight:600;font-size:1.08rem;color:var(--navy)}
+@media (prefers-color-scheme: dark){ .cbox h3{color:#E5ECFA} }
+.cbox .sub{margin:0;font-size:.85rem;color:var(--muted)}
+.fb{
+  display:flex;align-items:center;gap:14px;
+  padding:16px;border-radius:14px;
+  background:linear-gradient(140deg,#12326F,#0D214F);
+  color:#fff;text-decoration:none;
+  border:1px solid rgba(255,255,255,.12);
+}
+.fb .ico{
+  flex:0 0 40px;width:40px;height:40px;border-radius:11px;
+  background:#1877F2;display:grid;place-items:center;
+  font-family:var(--serif);font-size:1.3rem;font-weight:700;color:#fff;
+}
+.fb .t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fb .t b{font-size:.96rem;font-weight:700}
+.fb .t small{font-size:.78rem;color:#A9BCDF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb .go{margin-left:auto;font-size:.78rem;color:var(--gold);white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rows li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:.9rem}
+.rows li:last-child{border-bottom:0}
+.rows .k{
+  flex:0 0 54px;font-size:.74rem;letter-spacing:.12em;color:var(--muted);padding-top:.24em;
+}
+.rows .v{color:var(--ink-2);min-width:0;word-break:break-word}
+.rows a{text-decoration:none;border-bottom:1px solid var(--line-2);border-bottom-color:color-mix(in srgb, var(--blue) 35%, transparent)}
+.slogan{
+  margin:0;font-family:var(--serif);font-size:1rem;color:var(--gold-2);
+  letter-spacing:.01em;
+}
+.brandimg{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0E1014}
+.brandimg img{width:100%;height:auto}
+.cardimg{
+  margin-top:2px;border-radius:8px;overflow:hidden;
+  border:1px solid var(--line-2);max-width:300px;
+  box-shadow:0 8px 18px -14px rgba(13,33,79,.6);
+}
+.ask{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:2px;padding:15px 18px;border-radius:13px;
+  background:var(--navy);color:#fff;text-decoration:none;
+  font-size:.93rem;font-weight:600;letter-spacing:-.01em;
+  border:1px solid transparent;
+  box-shadow:0 14px 26px -20px rgba(13,33,79,.9);
+}
+@media (prefers-color-scheme: dark){
+  .ask{background:var(--blue);color:#06122C}
+}
+.ask::after{content:"→";font-size:1rem}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:62px;
+  border-top:1px solid var(--line);
+  background:transparent;
+  padding:30px 0 calc(40px + env(safe-area-inset-bottom));
+}
+.foot{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.foot .name{font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--navy)}
+@media (prefers-color-scheme: dark){ .foot .name{color:#DCE6FA} }
+.foot small{font-size:.76rem;color:var(--muted);line-height:1.7}
+
+/* ---------- 사진 크게 보기 ---------- */
+.zoom{
+  position:fixed;inset:0;z-index:80;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;
+  background:rgba(4,10,24,.95);
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.zoom.on{opacity:1;pointer-events:auto}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 30px 60px -30px #000}
+.zoom .hint{
+  position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));
+  text-align:center;color:#9FB0CF;font-size:.76rem;letter-spacing:.02em;
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap toprow">
+    <a class="brand" href="#top"><b>정윤경</b><i>丁允京</i></a>
+    <nav class="tabs" aria-label="페이지 안내">
+      <a href="#field">현장 기록</a>
+      <a href="#path">걸어온 길</a>
+      <a href="#works">의정 성과</a>
+      <a href="#contact">소통</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Gunpo · Gyeonggi</p>
+        <h1>정윤경<small>丁 允 京</small></h1>
+        <p class="tagline">군포의 현장에서 <em>답을 찾습니다</em></p>
+        <p class="lead">도의원 12년, 늘 사람들 곁에서 들은 이야기를 조례와 예산으로 옮겨 왔습니다. 오늘도 현장에 있습니다.</p>
+        <ul class="roles">
+          <li><span><strong>(현)</strong> 한세대학교 휴먼서비스대학원 특임교수</span></li>
+          <li><span><strong>(현)</strong> (사)한국은빛나눔복지협회 · 은빛나눔장학회 이사장</span></li>
+          <li><span><strong>(전)</strong> 더불어민주당 민주연구원 부원장</span></li>
+          <li><span><strong>(전)</strong> 제11대 경기도의회 부의장 (군포시 3선 도의원 · 9·10·11대)</span></li>
+        </ul>
+        <p class="hero-meta">동국대학교 행정대학원 행정학 석사(지방자치 전공)</p>
+      </div>
+
+      <div class="frame">
+        <figure class="photo">
+          <img src="a-portrait.jpg" alt="정윤경 프로필 사진 — 남색 정장과 파란 스카프" width="900" height="1299">
+        </figure>
+        <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="3" y="3" width="94" height="94" rx="10" fill="#B3261E"/>
+          <rect x="9" y="9" width="82" height="82" rx="6" fill="none" stroke="#F6DFD8" stroke-width="1.4" opacity=".65"/>
+          <g fill="#FDF6F4" font-family="Hahmlet, serif" font-size="24" text-anchor="middle" font-weight="600">
+            <text x="50" y="38">丁</text>
+            <text x="50" y="64">允</text>
+            <text x="50" y="90">京</text>
+          </g>
+        </svg>
+        <figcaption class="caption-strip">2026 · 군포</figcaption>
+      </div>
+    </div>
+  </section>
+
+  <!-- 현장 기록 -->
+  <section class="sec" id="field">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2>현장 기록</h2>
+        <p>가장 최근의 활동부터. 사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+      <div class="rule"></div>
+
+      <div class="entries">
+
+        <article class="entry lead">
+          <figure>
+            <span class="stamp"><b>12.17</b> 2026</span>
+            <img src="act-1217.jpg" alt="경기도 공익활동지원센터 운영 사무수탁기관선정심의위원회 위원장 진행 시나리오와 위원장 명패가 놓인 회의 자리" width="895" height="1120">
+          </figure>
+          <div class="txt">
+            <h3>경기도 공익활동지원센터 선정심의위원회 위원장 추대·회의 주재</h3>
+            <p>경기도공익활동지원센터 운영 사무수탁기관 선정심의위원회 위원장으로 추대되어 회의를 주재했습니다. 심의위원 9명이 함께한 자리에서, 공정하고 투명한 심의로 공익활동의 다음 3년을 함께했습니다.</p>
+            <p class="where"><span>2026.12.17 (목) 14:00</span><span>경기도청 도청 4층 창의실</span></p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <figure>
+            <span class="stamp"><b>12.09</b> 2026</span>
+            <img src="a-pyeonchan.jpg" alt="경기도의회사 편찬위원회 위원 위촉식에서 위촉장을 들고 선 위원들" width="1400" height="729">
+          </figure>
+          <div class="txt">
+            <h3>경기도의회 의회사편찬위원회 위원 위촉</h3>
+            <p>경기도의회 의회사편찬위원회 위원으로 위촉되었습니다. 지난 12년의 의정 기록이 제대로 남도록, 그 일을 이어가겠습니다.</p>
+            <p class="where"><span>2026.12.09 (수) 15:00</span><span>경기도의회 접견실</span></p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <figure>
+            <span class="stamp"><b>12.08</b> 2026</span>
+            <img src="a-volunteer.jpg" alt="비옷을 입고 김장 봉사를 하는 정윤경" width="900" height="1599">
+          </figure>
+          <div class="txt">
+            <h3>김장 봉사 현장</h3>
+            <p class="quote">“어디에 있든 정윤경의 봉사는 쭈욱 이어집니다.”</p>
+            <p class="where"><span>2026.12.08 (화)</span><span>군포</span></p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <figure>
+            <span class="stamp"><b>12.02</b> 2026</span>
+            <img src="a-award.jpg" alt="광복회 관계자로부터 표창장과 꽃다발을 받고 함께 서 있는 정윤경" width="721" height="1024">
+          </figure>
+          <div class="txt">
+            <h3>광복회 경기도지부장 표창 수상</h3>
+            <p>독립유공자와 유족의 권익 보호, 보훈복지 증진에 기여한 공로로 광복회 군포시지회로부터 경기도지부장 표창을 받았습니다. 부의장 재임 시절 독립유공자 유족의 의료지원 제도를 개선한 일을 평가받았습니다.</p>
+            <p class="where"><span>2026.12.02 (수) 16:00</span><span>군포시 보훈회관</span></p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <figure>
+            <span class="stamp"><b>12.02</b> 2026</span>
+            <img src="a-gwangbokhoe.jpg" alt="광복회 군포시지회 총회 및 송년회 단체 사진" width="1400" height="1120">
+          </figure>
+          <div class="txt">
+            <h3>광복회 군포시지회 총회 및 송년회</h3>
+            <p>광복회 군포시지회 총회 및 송년회에서 회원들과 한 해를 마무리했습니다.</p>
+            <p class="where"><span>2026.12.02 (수)</span><span>광복회 군포시지회</span></p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 걸어온 길 -->
+  <section class="sec" id="path">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2>걸어온 길 · 약력</h2>
+        <p>경기도의회 3선, 그리고 지금의 자리.</p>
+      </div>
+      <div class="rule"></div>
+
+      <div class="path-grid">
+        <div class="panel">
+          <h3><span>NOW</span> 현직</h3>
+          <ul class="plist now">
+            <li><span><b>(현)</b> <b>(사)한국은빛나눔복지협회 은빛나눔장학회 이사장</b></span></li>
+            <li><span><b>(현)</b> 한세대학교 휴먼서비스대학원 공공정책학과 <b>특임교수</b></span></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3><span>PREV</span> 전직 (최근 순)<span class="badge">3선 도의원</span></h3>
+          <ul class="terms">
+            <li>
+              <span class="yr">최근</span>
+              <span class="what"><b>(전) 더불어민주당 민주연구원 부원장</b>
+                정책 연구·당정 정책 기획</span>
+            </li>
+            <li>
+              <span class="yr">2022–2026</span>
+              <span class="what"><b>(전) 제11대 경기도의회 후반기 부의장 · 의원</b>
+                군포시 제1선거구 · 전반기 의정홍보위원회 위원장, 의정정책추진단 단장 · 여성가족평생교육위원회, 농정해양위원회</span>
+            </li>
+            <li>
+              <span class="yr">2018–2022</span>
+              <span class="what"><b>(전) 제10대 경기도의회 의원 · 교육기획위원장</b>
+                문체위·운영위·예결특위, 후반기 교육기획위원회 위원장 · 더불어민주당 제10대 전반기 수석대변인</span>
+            </li>
+            <li>
+              <span class="yr">2016.02–2018.06</span>
+              <span class="what"><b>(전) 제9대 경기도의회 의원 (비례대표 승계)</b>
+                도시위·문체위·예결특위 · 더불어민주당 경기도당 대변인, 전국여성위원회 부위원장</span>
+            </li>
+            <li>
+              <span class="yr">이전·기타</span>
+              <span class="what"><b>(전) 경기대학교 정치전문대학원 국가지도자과정 책임교수</b>
+                군포의왕교육지원청 군포미래교육협력지구 운영위원장 · 군포시 지속가능발전협의회 위원 · 대통령직속 민주평화통일자문회의 자문위원 · 더민주경기혁신회의 상임공동대표 · 사회적경제활성화 경기네트워크·경실련 경기도협의회 상임공동대표</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel" style="grid-column:1/-1">
+          <h3><span>STUDY</span> 배움</h3>
+          <ul class="school">
+            <li><span class="k">대학원</span><span><b>동국대학교 행정대학원</b> 행정학 석사 (지방자치 전공)</span></li>
+            <li><span class="k">대학</span><span><b>연성대학교</b> 정보통신과</span></li>
+            <li><span class="k">고교</span><span>수원여자고등학교</span></li>
+            <li><span class="k">중학</span><span>성문중학교</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 의정 성과 -->
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <h2>의정 성과 · 언론</h2>
+        <p>조례 하나가 아이의 학교생활을, 한 어머니의 경력을 바꿉니다.</p>
+      </div>
+      <div class="rule"></div>
+
+      <div class="works">
+
+        <article class="work wide">
+          <span class="no">01</span>
+          <h3>「경기도 학교사회복지사업 지원 조례」 대표발의 — 전국 광역지자체 최초</h3>
+          <p>학교 적응에 어려움을 겪는 학생을 돕는 학교사회복지사업의 법적 근거를 전국 광역지자체 가운데 처음으로 경기도 조례에 담았습니다(61명 공동발의). 이 조례는 <b>2024년도 경기도의회 우수조례</b>로 선정되어 경기도의회 의장 표창을 받았고, 지금 도내 112개 학교에서 사업이 운영되고 있습니다. 출발은 상담소를 찾아와 “사업이 멈추지 않게 해 달라”고 했던 학생과 학부모의 목소리였습니다.</p>
+          <div class="links">
+            <a class="src" href="https://go.seoul.co.kr/news/newsView.php?id=20250627500149">서울Pn · 우수조례 수상</a>
+            <a class="src" href="https://www.1gan.co.kr/news/articleView.html?idxno=233964">일간경기 · 조례 가결</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <span class="no">02</span>
+          <h3>「경기도 돌봄노동 경력인정 조례안」 — 가정의 돌봄을 경력으로</h3>
+          <p>자녀를 돌본 시간이 정당한 경력으로 인정받도록, 전국 광역지자체 최초로 조례안을 마련했습니다. 입법공청회(2024.4.12)에서 경력보유여성 당사자의 이야기를 직접 들었습니다.</p>
+          <div class="links">
+            <a class="src" href="https://www.ggc.go.kr/site/cmt/xb/lwmkr/lawmakerpressrelease/275747">경기도의회 보도자료</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <span class="no">03</span>
+          <h3>1기 신도시 정비 — 경기도형 선도지구 평가지표</h3>
+          <p>「경기도 1기 신도시 선도지구 사업 추진 방향 및 의회 대응 전략 도출 연구」를 제안해 착수·중간·최종보고회를 이끌었습니다. 주민동의율 배점 하향, 통합정비지원센터 설치, 인허가 패스트트랙 등 도민이 체감할 제도개선안을 제시했습니다. (최종보고회 2026.6.9)</p>
+          <div class="links">
+            <a class="src" href="https://www.ggc.go.kr/site/lwmkr/board/lawmakerpressrelease/294933">경기도의회 보도자료</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <span class="no">04</span>
+          <h3>독립유공자 유족 의료지원 제도 개선</h3>
+          <p>제도의 사각지대에 있던 독립유공자 유족과 배우자가 병원비·약제비 같은 실질적인 의료 혜택을 받을 수 있도록 제도적 기반을 마련했습니다. 이 공로로 광복회 경기도지부장 표창을 받았습니다(2026.12.2).</p>
+          <div class="links">
+            <a class="src" href="https://www.globalnewsagency.kr/news/articleView.html?idxno=508775">글로벌뉴스통신</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <span class="no">05</span>
+          <h3>학교 체육시설·유휴 교실, 시민의 생활체육 공간으로</h3>
+          <p>‘운동장 등 학교 체육시설의 지역사회 활용 방안’ 정책토론회의 좌장을 맡아, 학생의 안전과 교육환경을 지키면서 주민의 생활체육 공간을 넓히는 운영 방안을 논의했습니다. (2026.3.16 경기도의회 대회의실)</p>
+          <div class="links">
+            <a class="src" href="https://www.ggc.go.kr/site/lwmkr/board/lawmakerpressrelease/294193">경기도의회 보도자료</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <span class="no">06</span>
+          <h3>군포고등학교 교육환경 개선</h3>
+          <p>군포고 학부모 간담회를 열어 노후 책·걸상 교체 등 교육환경 개선을 논의했습니다. “교육환경은 단순한 시설 문제가 아니라 살고 싶은 도시를 만드는 기반”이라고 강조했습니다. (2026.2.25)</p>
+          <div class="links">
+            <a class="src" href="https://www.ggc.go.kr/site/lwmkr/board/lawmakerpressrelease/294043">경기도의회 보도자료</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <span class="no">07</span>
+          <h3>13건의 조례, 생활밀착형 입법</h3>
+          <p>제11대 여성가족평생교육위원회와 농정해양위원회에서 여성·아동·청소년·돌봄 분야를 중심으로 모두 13건의 조례안을 대표 발의했습니다.</p>
+          <div class="links">
+            <a class="src" href="https://www.ggc.go.kr/site/main/app/popup/memberInfo?miAlgebra=11&amp;miCode=9069">경기도의회 의원 프로필</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 소통 -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">04</span>
+        <h2>소통 · 채널</h2>
+        <p>현장 소식은 페이스북에 가장 먼저 올라갑니다.</p>
+      </div>
+      <div class="rule"></div>
+
+      <div class="contact">
+
+        <div class="cbox">
+          <h3>페이스북</h3>
+          <p class="sub">활동 사진과 글, 가장 가까운 창구입니다.</p>
+          <a class="fb" href="https://www.facebook.com/yoonkyung.jung1">
+            <span class="ico">f</span>
+            <span class="t"><b>정윤경</b><small>facebook.com/yoonkyung.jung1</small></span>
+            <span class="go">바로가기 ↗</span>
+          </a>
+          <a class="ask" href="mailto:123ksea@naver.com">이메일로 소식·문의 보내기</a>
+        </div>
+
+        <div class="cbox">
+          <h3>은빛나눔장학회</h3>
+          <p class="sub">(사)한국은빛나눔복지협회 · 이사장 정윤경</p>
+          <div class="brandimg">
+            <img src="a-banner.jpg" alt="은빛나눔장학회 배너 — 작은 나눔이 큰 희망이 됩니다" width="1100" height="825">
+          </div>
+          <ul class="rows">
+            <li><span class="k">전화</span><span class="v"><a href="tel:15222005">1522-2005</a></span></li>
+            <li><span class="k">이메일</span><span class="v">123ksea@naver.com</span></li>
+            <li><span class="k">홈페이지</span><span class="v"><a href="https://www.ksls.or.kr">www.ksls.or.kr</a></span></li>
+            <li><span class="k">주소</span><span class="v">경기도 군포시 용호1로 1번길 23 랜드마크타워 3층 302호</span></li>
+            <li><span class="k">후원계좌</span><span class="v">농협은행 351-1412-9118-53 ((사)한국은빛나눔복지협회)</span></li>
+          </ul>
+          <p class="slogan">작은 나눔이 큰 희망이 됩니다.</p>
+          <div class="cardimg">
+            <img src="a-card.jpg" alt="은빛나눔장학회 명함 — 이사장 정윤경" width="436" height="247">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="name">정윤경 · 丁允京</span>
+    <small>
+      군포의 현장에서 답을 찾습니다 · 활동 기록 2026.12.17 기준<br>
+      사진·기록: 정윤경 페이스북, 경기도의회 의원 프로필 및 보도자료
+    </small>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom" aria-hidden="true">
+  <img alt="">
+  <span class="hint">화면을 누르면 닫힙니다</span>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+  var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+  var secs = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+
+  function setActive(id){
+    links.forEach(function(a){
+      if(a.getAttribute('href') === '#'+id){ a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      var best = null;
+      entries.forEach(function(e){
+        if(e.isIntersecting && (!best || e.intersectionRatio > best.intersectionRatio)) best = e;
+      });
+      if(best) setActive(best.target.id);
+      else if(window.scrollY < 200) setActive('');
+    }, {rootMargin:'-64px 0px -55% 0px', threshold:[0.05,0.25,0.5,0.75]});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  links.forEach(function(a){
+    a.addEventListener('click', function(){ setActive(a.getAttribute('href').slice(1)); });
+  });
+
+  /* 사진 크게 보기 */
+  var zoom = document.getElementById('zoom');
+  var zoomImg = zoom.querySelector('img');
+  function openZoom(src, alt){
+    zoomImg.src = src; zoomImg.alt = alt || '';
+    zoom.classList.add('on'); zoom.setAttribute('aria-hidden','false');
+  }
+  function closeZoom(){
+    zoom.classList.remove('on'); zoom.setAttribute('aria-hidden','true');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.entry figure img'), function(img){
+    img.addEventListener('click', function(){ openZoom(img.currentSrc || img.src, img.alt); });
+  });
+  zoom.addEventListener('click', closeZoom);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeZoom(); });
+})();
+</script>
+</body>
+</html>
