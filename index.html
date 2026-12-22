@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>정윤경 | 군포의 현장에서 답을 찾습니다</title>
+<title>정윤경 | 돌봄과 복지, 3선 부의장 행정력으로 군포의 답을 찾습니다</title>
+<meta name="description" content="도의원 11년·제11대 경기도의회 부의장. 군포의 돌봄·복지·교육 현장에서 조례와 예산으로 답을 찾아온 정윤경의 기록입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정윤경">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://123ksea5-netizen.github.io/-1234/">
+<meta property="og:title" content="정윤경 | 돌봄과 복지, 3선 부의장 행정력으로 군포의 답을 찾습니다">
+<meta property="og:description" content="도의원 11년·제11대 경기도의회 부의장. 군포의 돌봄·복지·교육 현장에서 조례와 예산으로 답을 찾아온 정윤경의 기록입니다.">
+<meta property="og:image" content="https://123ksea5-netizen.github.io/-1234/a-portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --navy:#0D214F;
@@ -204,6 +213,42 @@ a{color:inherit}
 .caption-strip{
   margin:14px 0 0;font-size:.74rem;letter-spacing:.02em;color:#8FA3C9;text-align:right;
 }
+
+/* ---------- 핵심 3대 강점 ---------- */
+.strengths{padding-top:44px}
+@media (min-width:820px){ .strengths{padding-top:58px} }
+.strength-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:820px){ .strength-grid{grid-template-columns:repeat(3,1fr);gap:16px} }
+.strength{
+  position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;
+  padding:22px 22px 20px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  text-decoration:none;color:inherit;
+  transition:border-color .16s ease, transform .16s ease;
+}
+.strength:hover{border-color:color-mix(in srgb, var(--blue) 45%, var(--line));transform:translateY(-2px)}
+.strength:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.strength .st-num{
+  font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--gold-2);
+  text-transform:uppercase;
+}
+.strength h3{
+  margin:0;font-family:var(--serif);font-size:1.16rem;font-weight:600;
+  line-height:1.42;color:var(--navy);letter-spacing:-.01em;
+}
+@media (prefers-color-scheme: dark){ .strength h3{color:#E5ECFA} }
+.strength .st-fig{
+  font-family:var(--serif);font-weight:600;font-size:1.34rem;line-height:1.25;
+  color:var(--ink);
+}
+.strength .st-fig small{
+  font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--muted);
+  margin-left:7px;
+}
+.strength p{margin:0;font-size:.87rem;line-height:1.72;color:var(--ink-2)}
+.strength p b{color:var(--ink);font-weight:700}
+.strength .st-go{margin-top:auto;padding-top:10px;font-size:.79rem;font-weight:600;color:var(--blue)}
+.strength .st-go::after{content:" →"}
 
 /* ---------- sections ---------- */
 .sec{padding:56px 0 8px;scroll-margin-top:70px}
@@ -499,6 +544,10 @@ a{color:inherit}
 .fb .t b{font-size:.96rem;font-weight:700}
 .fb .t small{font-size:.78rem;color:#A9BCDF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb .go{margin-left:auto;font-size:.78rem;color:var(--gold);white-space:nowrap}
+.fb .ico svg{display:block}
+.fb.ig .ico{background:radial-gradient(circle at 28% 100%, #FEDA75 0%, #FA7E1E 28%, #D62976 52%, #962FBF 76%, #4F5BD5 100%)}
+.fb.nv .ico{background:#03C75A;font-family:var(--sans);font-size:1.15rem;font-weight:800}
+.chans{display:grid;gap:10px}
 .rows{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .rows li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:.9rem}
 .rows li:last-child{border-bottom:0}
@@ -606,6 +655,41 @@ footer{
           </g>
         </svg>
         <figcaption class="caption-strip">2026 · 군포</figcaption>
+      </div>
+    </div>
+  </section>
+
+  <!-- 핵심 3대 강점 -->
+  <section class="sec strengths" id="strengths">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>핵심 3대 강점</h2>
+        <p>군포의 돌봄·복지와 교육, 그리고 11년의 의정 경험을 세 가지로 정리했습니다.</p>
+      </div>
+      <div class="rule"></div>
+
+      <div class="strength-grid">
+        <a class="strength" href="#works">
+          <span class="st-num">입법</span>
+          <h3>돌봄 · 복지 입법 성과</h3>
+          <span class="st-fig">47건 중 43건<small>가결 · 공포</small></span>
+          <p>광역 최초 <b>경력보유여성 조례</b>를 비롯해 돌봄·복지·교육·여성 분야 대표발의 조례 47건 가운데 43건이 본회의를 통과해 공포·시행되었습니다.</p>
+          <span class="st-go">의정 성과 보기</span>
+        </a>
+        <a class="strength" href="#works">
+          <span class="st-num">예산</span>
+          <h3>군포 교육 · 생활 예산</h3>
+          <span class="st-fig">183억 원<small>군포초 그린스마트스쿨</small></span>
+          <p>군포중 <b>다목적 체육관·급식실·친환경 운동장</b>, 군포초 <b>급식실·교육환경 개선</b>까지 — 학교 현장에서 들은 이야기를 예산으로 옮겼습니다.</p>
+          <span class="st-go">예산 성과 보기</span>
+        </a>
+        <a class="strength" href="#path">
+          <span class="st-num">경력</span>
+          <h3>검증된 3선 행정력</h3>
+          <span class="st-fig">도의원 11년<small>9 · 10 · 11대</small></span>
+          <p>제11대 <b>경기도의회 부의장</b>을 지냈고, 지금은 <b>은빛나눔장학회 이사장</b>으로 군포의 이웃을 돕고 있습니다.</p>
+          <span class="st-go">걸어온 길 보기</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1881,20 +1965,32 @@ footer{
       <div class="sec-head">
         <span class="num">05</span>
         <h2>소통 · 채널</h2>
-        <p>현장 소식은 페이스북에 가장 먼저 올라갑니다.</p>
+        <p>현장 소식은 페이스북에 가장 먼저 올라가고, 인스타그램과 네이버 블로그에도 함께 전합니다.</p>
       </div>
       <div class="rule"></div>
 
       <div class="contact">
 
         <div class="cbox">
-          <h3>페이스북</h3>
-          <p class="sub">활동 사진과 글, 가장 가까운 창구입니다.</p>
+          <h3>SNS · 이메일</h3>
+          <p class="sub">활동 사진과 글은 페이스북에 가장 먼저 올라갑니다. 궁금한 점은 어느 채널로든 보내 주세요.</p>
+          <div class="chans">
           <a class="fb" href="https://www.facebook.com/yoonkyung.jung1">
             <span class="ico">f</span>
             <span class="t"><b>정윤경</b><small>facebook.com/yoonkyung.jung1</small></span>
             <span class="go">바로가기 ↗</span>
           </a>
+          <a class="fb ig" href="https://www.instagram.com/yk_jung67/">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+            <span class="t"><b>@yk_jung67</b><small>instagram.com/yk_jung67</small></span>
+            <span class="go">바로가기 ↗</span>
+          </a>
+          <a class="fb nv" href="https://blog.naver.com/123ksea">
+            <span class="ico" aria-hidden="true">N</span>
+            <span class="t"><b>정윤경도의원</b><small>blog.naver.com/123ksea</small></span>
+            <span class="go">바로가기 ↗</span>
+          </a>
+          </div>
           <a class="ask" href="mailto:123ksea@naver.com">이메일로 소식·문의 보내기</a>
         </div>
 
